@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Alone</title>
+<meta name="claude:search" content="A virtual museum exhibit that retells the ghost legend of an opera impresario who went to the Civil War and never came home. Visitors scroll through six imagined objects, a playbill, a letter, a muster roll, a work note, a radio and a mosaic floor medallion, each with a museum label. It looks like a gallery with Pompeian red walls and paper artifacts on plinths. Also a creative mythology project, folklore retelling and online exhibition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=IM+Fell+English:ital@0;1&family=Permanent+Marker&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E6%B0%B8%E4%B8%8D%E7%8B%AC%E5%A4%84&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=%ED%98%BC%EC%9E%90%20%EB%82%A8%EC%A7%80%20%EB%A7%88%EC%84%B8%EC%9A%94&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600&text=%E0%A4%95%E0%A4%AD%E0%A5%80%20%E0%A4%85%E0%A4%95%E0%A5%87%E0%A4%B2%E0%A5%87%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600&text=%E0%A6%95%E0%A6%96%E0%A6%A8%E0%A7%8B%20%E0%A6%8F%E0%A6%95%E0%A6%BE%20%E0%A6%A8%E0%A6%AF%E0%A6%BC&display=swap">
+<style>
+/* VOICE occasion, hushed: a museum after closing time
+   IDEA a gallery exhibit: Pompeian red walls, objects on plinths, tombstone labels
+   PICTURE the town hall at night with one upstairs window lit; later, the mosaic medallion
+   COLOUR Pompeian red bands, white walls, black, one gaslight gold
+   TYPE Bodoni Moda (1860s playbill) + Public Sans (museum labels)
+   LAYOUT title over the building scene; objects alternate case and label, stacking under 820px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121011);--ink:light-dark(#1b1817,#ede7e0);--mute:light-dark(#5e5752,#aaa29b);--wall:light-dark(#8c2a1e,#5c1b14);--plinth:light-dark(#efece7,#1e1b1a);--rule:light-dark(#dcd5cd,#38312e);--gold:#e6c067;--paper:#f0e7d3;--paperink:#2a2119}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--wall);color:#fff;padding:12px max(5vw,16px);display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;z-index:5}
+.top b{font-family:"Bodoni Moda",serif;font-size:20px;font-weight:700;margin-right:auto}
+.top nav{display:flex;gap:4px 18px;overflow-x:auto;font-size:14.5px}
+.top nav a{text-decoration:none;flex:none;padding:6px 0;opacity:.88;border-bottom:1px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{opacity:1;border-color:#fff;outline:none}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.hero{background:var(--wall);color:#fff;display:grid;align-items:end;overflow:hidden}
+.hero .txt{padding-inline:max(5vw,16px)}
+.hero .head{padding-top:clamp(28px,4vw,56px)}
+.hero .head .deck{margin-bottom:8px}
+.hero .body{padding-top:20px;padding-bottom:36px}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:500}
+.hero .deck{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.3;margin:14px 0 22px}
+.hero .wall{font-size:16px;color:#f6e9e5}
+.hero .fine{font-size:13.5px;color:#f0d6cf;border-top:1px solid #ffffff40;padding-top:12px;margin-top:6px}
+.scene{display:block;width:100%;aspect-ratio:840/660;height:auto}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:2vw}.hero .head{grid-column:1;grid-row:1}.hero .body{grid-column:1;grid-row:2;padding-bottom:56px}.scene{grid-column:2;grid-row:1/3;align-self:end}}
+.glow{animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+</style>
+<header class="top">
+  <b>Never Alone</b>
+  <nav class="scroll" aria-label="Exhibit">
+    <a href="#playbill">Playbill</a><a href="#letter">Letter</a><a href="#roll">Muster roll</a><a href="#note">Foreman's note</a><a href="#radio">Radio and screwdriver</a><a href="#medallion">Medallion</a><a href="#return">The return</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <div class="txt head">
+    <h1 id="t">Never Alone</h1>
+    <p class="deck">The impresario of Flushing Town Hall, retold in six imagined objects</p>
+  </div>
+  <svg class="scene" viewBox="760 100 840 660" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A red-brick town hall at night with round-arched windows; one upstairs window is lit, and a figure in a soldier's cap stands in it.">
+    <defs>
+      <pattern id="brick" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#521610"/><path d="M0 15.5H36M18 0V8M0 8H36M0 8V16M36 8V16" stroke="#3b0f0b" stroke-width="1.4"/></pattern>
+      <radialGradient id="halo"><stop offset="0" stop-color="#f6d57f" stop-opacity=".75"/><stop offset="1" stop-color="#f6d57f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <symbol id="win" viewBox="0 0 60 120"><path d="M0 120V30A30 30 0 0 1 60 30V120Z" fill="#c9b597"/><path d="M7 120V31A23 23 0 0 1 53 31V120Z" fill="#160a08"/><path d="M30 8V120M7 64H53" stroke="#c9b597" stroke-width="3"/></symbol>
+    </defs>
+    
+    <circle cx="1010" cy="150" r="44" fill="#f4e6d6" opacity=".9"/>
+    <!-- towers -->
+    <rect x="790" y="250" width="120" height="450" fill="url(#brick)"/>
+    <rect x="1450" y="250" width="120" height="450" fill="url(#brick)"/>
+    <path d="M784 250h132v-22h-18v12h-16v-12h-16v12h-16v-12h-16v12h-16v-12h-16v12h-18zM1444 250h132v-22h-18v12h-16v-12h-16v12h-16v-12h-16v12h-16v-12h-16v12h-18z" fill="#521610"/>
+    <!-- wings -->
+    <rect x="910" y="330" width="540" height="370" fill="url(#brick)"/>
+    <path d="M904 330h552v-12H904z" fill="#c9b597"/>
+    <!-- central pavilion and gable -->
+    <rect x="1080" y="240" width="200" height="460" fill="url(#brick)"/>
+    <path d="M1066 246L1180 150L1294 246Z" fill="#521610" stroke="#c9b597" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="1180" cy="206" r="20" fill="#160a08" stroke="#c9b597" stroke-width="6"/>
+    <!-- string courses -->
+    <path d="M790 476H1570" stroke="#c9b597" stroke-width="8"/>
+    <path d="M790 700H1570" stroke="#2a0b08" stroke-width="10"/>
+    <!-- upper windows -->
+    <use href="#win" x="935" y="350" width="50" height="100"/><use href="#win" x="1010" y="350" width="50" height="100"/>
+    <use href="#win" x="1200" y="320" width="56" height="120"/>
+    <use href="#win" x="1300" y="350" width="50" height="100"/><use href="#win" x="1375" y="350" width="50" height="100"/>
+    <use href="#win" x="830" y="320" width="40" height="90"/><use href="#win" x="1490" y="320" width="40" height="90"/>
+    <!-- the lit window -->
+    <circle class="glow" cx="1132" cy="380" r="110" fill="url(#halo)"/>
+    <path d="M1104 440V350A28 28 0 0 1 1160 350V440Z" fill="#c9b597"/>
+    <path d="M1110 440V351A22 22 0 0 1 1154 351V440Z" fill="#f1cf76"/>
+    <path d="M1121 440c0-22 4-30 11-33-7-3-9-9-9-15h-3v-9h24v9h-3c0 6-2 12-9 15 7 3 11 11 11 33z" fill="#2b120d"/>
+    <path d="M1132 328V440M1110 386H1154" stroke="#c9b597" stroke-width="3"/>
+    <!-- ground floor -->
+    <use href="#win" x="935" y="530" width="50" height="110"/><use href="#win" x="1010" y="530" width="50" height="110"/>
+    <use href="#win" x="1300" y="530" width="50" height="110"/><use href="#win" x="1375" y="530" width="50" height="110"/>
+    <use href="#win" x="830" y="540" width="40" height="100"/><use href="#win" x="1490" y="540" width="40" height="100"/>
+    <path d="M1135 700V575A45 45 0 0 1 1225 575V700Z" fill="#c9b597"/><path d="M1145 700V577A35 35 0 0 1 1215 577V700Z" fill="#160a08"/>
+    <path d="M1120 700h120v14h-120zM1106 714h148v14h-148z" fill="#a8977c"/>
+    <rect y="728" width="1600" height="32" fill="#120706"/>
+  </svg>
+  <div class="txt body">
+    <p class="wall">Flushing Town Hall opened on Northern Boulevard in 1862, a red-brick Romanesque Revival building where Union volunteers gathered before they went to war. Legend says its upstairs ballroom held an opera house, and that the man who ran it enlisted, vowed to return to his stage once the war was won, and was killed. Since at least the 1970s, people working in the building have reported music in the empty ballroom and a soldier climbing the stairs toward the stage.</p>
+    <p class="wall">This exhibit retells the legend through things he might have left behind. None of them survives, because none of them existed. The building, the war and the stories people tell about it are real.</p>
+    <p class="fine">A creative project for Classics 2604: Greek Mythology. Every object on this site is invented. Not affiliated with Flushing Town Hall.</p>
+  </div>
+</section>
+
+<style>
+.obj{display:grid;gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(40px,6vw,88px);border-bottom:1px solid var(--rule)}
+@media(min-width:820px){.obj{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.obj.flip .case{order:2}}
+.case{background:var(--plinth);border-radius:2px;min-height:clamp(340px,42vw,520px);display:grid;place-items:center;padding:clamp(20px,4vw,48px);position:relative}
+.case::after{content:"";position:absolute;left:12%;right:12%;bottom:clamp(14px,3vw,30px);height:14px;background:radial-gradient(closest-side,#0000002e,#0000);pointer-events:none}
+.tomb{border-left:3px solid var(--wall);padding-left:16px;margin-bottom:22px;font-size:15px;color:var(--mute)}
+.tomb h2{font-size:clamp(28px,3.2vw,40px);color:var(--ink);margin-bottom:12px}
+.tomb div{line-height:1.45}
+.tomb .cr{font-style:italic}
+.lbl p:last-child{margin-bottom:0}
+.paper{background:var(--paper);color:var(--paperink);box-shadow:0 1px 0 #0000001a,0 10px 24px -12px #0000006b;position:relative;z-index:1}
+</style>
+
+<main class="wrap" style="padding-inline:max(5vw,16px)">
+
+<style>
+.playbill{width:min(100%,360px);padding:26px 24px 22px;text-align:center;font-family:"Bodoni Moda",serif;border:1px solid #2a211926;outline:3px double #2a2119;outline-offset:-10px;transform:rotate(-1.2deg)}
+.playbill .k{font-size:12.5px;letter-spacing:.04em}
+.playbill .big{font-size:38px;font-weight:700;line-height:1;margin:6px 0 2px}
+.playbill .mid{font-size:20px;font-style:italic;margin:2px 0 10px}
+.playbill hr{border:0;border-top:1px solid #2a2119;margin:10px 20%}
+.playbill .pt{font-size:13px;font-weight:700;margin-top:10px}
+.playbill .pi{font-size:15px;line-height:1.35}
+.playbill .dir{font-size:13.5px;margin-top:14px}
+.playbill .dir span{display:inline-block;width:150px;border-bottom:1px solid #2a2119;vertical-align:-2px}
+.playbill .ft{font-size:12.5px;margin-top:12px;line-height:1.4}
+</style>
+<article class="obj" id="playbill">
+  <div class="case">
+    <div class="paper playbill" role="img" aria-label="A playbill for the last night of the opera house season, 1862, with the director's name left blank.">
+      <div class="k">Opera House, Town Hall, Flushing</div>
+      <div class="big">LAST NIGHT</div>
+      <div class="mid">of the Season</div>
+      <div class="k">Saturday Evening, 1862</div>
+      <hr>
+      <div class="pt">Part First</div>
+      <div class="pi">Selections from <i>Il Trovatore</i> (Verdi)<br>The Anvil Chorus<br>“Di quella pira,” with the Full Company</div>
+      <div class="pt">Part Second</div>
+      <div class="pi">Parlour Songs and a Grand March<br>“Home! Sweet Home!” by Request</div>
+      <div class="dir">Under the Direction of <span></span></div>
+      <div class="ft">Doors open at Seven. Admission 25 Cents.<br>Proceeds to the Relief of Volunteers' Families.</div>
+    </div>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Playbill for the last night of the season</h2><div>1862</div><div>Letterpress on paper</div><div class="cr">Imagined for this exhibit</div></div>
+    <p>The legend never says what the impresario staged before he left, so this playbill imagines his final program. He opens with “Di quella pira” from Verdi's <i>Il Trovatore</i> (1853), the aria in which the hero abandons his own wedding to rush into battle. It is a self-portrait, sung by his company in the week he enlisted. He closes with “Home! Sweet Home!”, a parlour song that soldiers on both sides sang in camp.</p>
+    <p>Together the two numbers hold the whole legend: the call to war, and the longing to come back. The Greeks had words for both halves of that longing. <i>Nostos</i> is the homecoming, the subject of the <i>Odyssey</i>; <i>algos</i> is pain. Nostalgia is the ache of a return that has not happened yet.</p>
+    <p>The line for the director's name is blank. Every version of the legend leaves it that way.</p>
+  </div>
+</article>
+
+<style>
+.letter{width:min(100%,430px);padding:28px 28px 22px;font-family:"IM Fell English",Georgia,serif;font-size:16.5px;line-height:1.5;background:repeating-linear-gradient(#f0e7d3 0 29px,#c9b89a55 29px 30px);transform:rotate(.8deg)}
+.letter p{margin:0 0 .7em}
+.letter .d{text-align:right;font-style:italic}
+.letter svg{display:block;width:170px;height:46px;margin-top:-4px}
+</style>
+<article class="obj flip" id="letter">
+  <div class="case">
+    <div class="paper letter">
+      <p class="d">Flushing, 1862.</p>
+      <p><i>To whoever keeps this hall after me,</i></p>
+      <p>I have put my name down with the volunteers and leave with them in the morning. The season is closed, the scenery is stacked against the north wall, and the piano is covered. I ask three things of you until I am back.</p>
+      <p>Keep the piano tuned. A stage that falls silent for a winter forgets what it is for.</p>
+      <p>Leave one lamp burning on the stage at night, so that I can find my mark in the dark when I come in late.</p>
+      <p>And if you hear the piano after the doors are locked, do not go up alone to see who is playing. It will only be me, practising for my return.</p>
+      <p>I will come home when the war is won and finish the season I began.</p>
+      <p><i>Your servant,</i></p>
+      <svg viewBox="0 0 170 46" aria-label="A signature smeared past reading"><path d="M6 32c10-22 18-24 20-12s-6 20 4 8 14-22 20-10-2 18 8 6 12-14 18-4 2 12 12 2 10-8 16 0 4 6 14-2 14-4 20 0" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="78" cy="26" rx="58" ry="14" fill="#5b4a3a" opacity=".16"/></svg>
+    </div>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Letter left in the prompt box</h2><div>1862</div><div>Ink on paper</div><div class="cr">Imagined for this exhibit</div></div>
+    <p>In every source, the impresario's vow is reported but never quoted. This letter gives him his own voice, and with it the exhibit's largest invention: the habits of the hall come from him. His lamp becomes the ghost light, the single bulb theaters leave burning on an empty stage overnight. His joke about the piano becomes a warning.</p>
+    <p>He writes as a man planning a <i>nostos</i>, a homecoming like the one that drives the <i>Odyssey</i>. He cannot know how differently his three requests will read once he is gone, when the piano plays after the doors are locked and nobody wants to go upstairs to see who it is.</p>
+    <p>The signature has been smeared past reading.</p>
+  </div>
+</article>
+
+<style>
+.roll{width:min(100%,460px);padding:22px 20px 18px;font-family:"IM Fell English",Georgia,serif;transform:rotate(-.6deg)}
+.roll h3{font-family:inherit;font-weight:400;font-size:17px;letter-spacing:0;text-align:center;margin-bottom:10px;line-height:1.3}
+.roll table{width:100%;border-collapse:collapse;font-size:15.5px}
+.roll th{font-weight:400;font-style:italic;text-align:left;border-bottom:1.5px solid #2a2119;padding:4px 6px;font-size:13.5px}
+.roll td{border-bottom:1px solid #2a211933;padding:6px}
+.roll td:nth-child(2){text-align:right;width:3em}
+.roll .stain td{position:relative}
+.roll .stain td:first-child span{filter:blur(2.6px);opacity:.75}
+.roll .stain{background:radial-gradient(ellipse 60% 140% at 30% 50%,#8a6a3c55,#8a6a3c22 60%,#0000 75%)}
+</style>
+<article class="obj" id="roll">
+  <div class="case">
+    <div class="paper roll">
+      <h3>Muster roll of volunteers enlisted at the Town Hall, Flushing, 1862</h3>
+      <table>
+        <thead><tr><th>Name</th><th>Age</th><th>Occupation</th></tr></thead>
+        <tbody>
+          <tr><td>Adler, Wm.</td><td>24</td><td>Farmer</td></tr>
+          <tr><td>Brennan, Patrick</td><td>31</td><td>Nurseryman</td></tr>
+          <tr><td>Carroll, John</td><td>19</td><td>Clerk</td></tr>
+          <tr><td>Dwyer, Michael</td><td>27</td><td>Carpenter</td></tr>
+          <tr class="stain"><td><span aria-hidden="true">Xxxxxxxx, Xxxx.</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Name illegible</span></td><td>34</td><td>Impresario</td></tr>
+          <tr><td>Fisk, Henry</td><td>22</td><td>Farmer</td></tr>
+          <tr><td>Garrity, Thos.</td><td>38</td><td>Labourer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Page from a muster roll</h2><div>1862</div><div>Ink on ruled paper, water-stained</div><div class="cr">Imagined for this exhibit; the names are invented</div></div>
+    <p>Flushing's volunteer artillery mustered at the Town Hall, and a 1971 plaque on the building records it. This page imagines the roll the volunteers signed: farmers, a nurseryman, a clerk, a carpenter, and one line that water has blurred. The occupation still reads <i>Impresario</i>. The name is gone.</p>
+    <p>The stain stands for something true about the legend: no version names him. By Thury and Devinney's definitions this is a legend rather than a myth, a story about a human being tied to a real place and a real war. Yet its central figure has no name, and that is what lets a story type travel. The haunted theater and the soldier who swore to come home move easily from building to building because they belong to no one in particular.</p>
+  </div>
+</article>
+
+<style>
+.note{width:min(100%,360px);padding:30px 24px 26px 46px;font-family:"Permanent Marker","Comic Sans MS",cursive;font-size:21px;line-height:1.38;color:#1f2a44;background:linear-gradient(90deg,#0000 32px,#d0544a88 32px 34px,#0000 34px),repeating-linear-gradient(#fbf08f 0 33px,#8fb4d488 33px 34px);transform:rotate(1.6deg)}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b8231b);box-shadow:0 3px 4px #00000055}
+.note p{margin:0 0 .55em}
+.note .sm{font-size:17px;color:#33405e}
+</style>
+<article class="obj flip" id="note">
+  <div class="case">
+    <div class="paper note">
+      <p>UPSTAIRS CREW: NOBODY WORKS UP THERE ALONE.</p>
+      <p>2 MEN MINIMUM. NO EXCEPTIONS.</p>
+      <p class="sm">Radio quit again 3:10. Ballroom empty.</p>
+      <p class="sm">Don't ask me. Just do it. &mdash; Sal</p>
+    </div>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Note pinned at the foot of the staircase</h2><div>1970s</div><div>Marker on legal pad</div><div class="cr">Imagined for this exhibit</div></div>
+    <p>The legend's first modern witnesses were the crews renovating the building in the 1970s. In the <i>Queens Gazette</i>, they see a soldier climb the staircase toward the stage, their radio switches itself off, and they refuse to stay inside alone.</p>
+    <p>The same reporter told that story twice, in 2011 and 2019, and it grew between the tellings. The renovations became “massive renovations.” A radio that shut off once now shut off twice. The ballroom was newly “always empty at the time.” Each change makes the evidence harder to explain away. The story's home narrowed too: the historian credited with the account in the lobby moved from Queens to Flushing, the kind of localizing detail Jan Brunvand describes.</p>
+    <p>This note freezes the story at the moment it became a rule. The foreman explains nothing. He just tells his men not to be alone.</p>
+  </div>
+</article>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:6px}
+.card{padding:18px 18px 16px;border:1px solid var(--rule);font-size:15.5px}
+.card h3{font-family:"Public Sans",sans-serif;font-size:14.5px;font-weight:700;letter-spacing:0;margin-bottom:8px}
+.card.staff{background:#141212;color:#f4efe8;border-color:#141212}
+.card.staff ul{margin:0;padding-left:18px}
+.card.staff li{margin-bottom:6px}
+.card.staff .rule{font-weight:700;margin-top:10px;margin-bottom:0}
+.radio svg{width:min(100%,520px);height:auto;position:relative;z-index:1}
+</style>
+<article class="obj" id="radio">
+  <div class="case radio">
+    <svg viewBox="0 0 520 380" role="img" aria-label="A 1970s transistor radio with its antenna raised, and a screwdriver with a red handle lying beside it.">
+      <defs><pattern id="grille" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="#0d0c0c"/></pattern>
+        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f3f1"/><stop offset=".5" stop-color="#9c9c9a"/><stop offset="1" stop-color="#dcdcd8"/></linearGradient>
+        <linearGradient id="handle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0644a"/><stop offset="1" stop-color="#a51d12"/></linearGradient></defs>
+      <ellipse cx="215" cy="318" rx="170" ry="12" fill="#000" opacity=".18"/>
+      <path d="M318 128L440 22" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/><circle cx="441" cy="21" r="6" fill="#d8d8d4"/>
+      <rect x="58" y="118" width="300" height="196" rx="20" fill="#2c2623"/>
+      <rect x="58" y="118" width="300" height="196" rx="20" fill="none" stroke="url(#chrome)" stroke-width="6"/>
+      <rect x="80" y="140" width="160" height="152" rx="10" fill="#4a3f39"/><rect x="88" y="148" width="144" height="136" rx="6" fill="url(#grille)"/>
+      <rect x="256" y="144" width="84" height="54" rx="4" fill="#efe3c2"/>
+      <path d="M264 186h68" stroke="#7a6a52" stroke-width="1.5"/><path d="M270 186v-8M284 186v-6M298 186v-8M312 186v-6M326 186v-8" stroke="#7a6a52" stroke-width="1.5"/>
+      <text x="298" y="168" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" fill="#5c4d39">AM 55 · 100 · 160</text>
+      <path d="M303 150v42" stroke="#c4301f" stroke-width="2"/>
+      <circle cx="298" cy="248" r="26" fill="url(#chrome)"/><circle cx="298" cy="248" r="18" fill="#3a3330"/><path d="M298 233v10" stroke="#e8e2d8" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(300 342) rotate(-9)">
+        <ellipse cx="80" cy="14" rx="120" ry="7" fill="#000" opacity=".16"/>
+        <rect x="-26" y="-3" width="104" height="8" rx="2" fill="url(#chrome)"/><path d="M-26 -3l-12 4 12 4z" fill="#8d8d8a"/>
+        <rect x="74" y="-12" width="110" height="26" rx="12" fill="url(#handle)"/>
+        <path d="M96 -9v20M114 -10v22M132 -10v22M150 -10v22M168 -9v20" stroke="#7d140c" stroke-width="2" opacity=".6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Radio and screwdriver from the basement</h2><div>1970s and 1990s</div><div>Plastic, chrome, steel</div><div class="cr">Imagined for this exhibit</div></div>
+    <p>This case has two labels because the legend has two audiences. Newspaper versions, written for Halloween readers, connect every strange event to the impresario. A blog written by someone who works in the building leaves his story out and simply lists what people have experienced. The first label is for visitors. The second is for the people who lock up at night.</p>
+    <div class="duo">
+      <div class="card"><h3>For visitors</h3><p>The radio belonged to the 1970s renovation crew. Twice, the story goes, it switched itself off while the men worked under an empty ballroom. Twenty years later a repairman working alone in the basement reached for his screwdriver and had it handed to him. The impresario had promised to come back to his stage. Perhaps he simply wanted the work done properly.</p></div>
+      <div class="card staff"><h3>For staff</h3><ul><li>Radios and other electronics turn on and off.</li><li>A screwdriver was handed to a repairman alone in the basement, 1990s.</li><li>The upstairs piano has been heard while the theater was empty.</li></ul><p class="rule">No explanation needed. Do not stay in the building alone.</p></div>
+    </div>
+  </div>
+</article>
+
+<style>
+#medallion{border-bottom:0}
+.med{position:relative;width:min(100%,640px);aspect-ratio:1;box-shadow:0 18px 40px -20px #000000a0;z-index:1}
+.med img{width:100%;height:100%}
+.med svg{position:absolute;inset:0;width:100%;height:100%}
+.med text{font:600 29px "Public Sans","Noto Serif SC","Noto Serif KR","Noto Serif Devanagari","Noto Serif Bengali",sans-serif;fill:#1b1817}
+.med .sep{fill:#8c2a1e;font-size:22px}
+.ins{list-style:none;padding:0;margin:14px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;font-size:15px}
+.ins li span{color:var(--mute);font-size:13.5px}
+.cjk{font-family:"Noto Serif SC","Noto Serif KR","Noto Serif Devanagari","Noto Serif Bengali",serif;font-weight:600}
+.med-wrap{display:grid;place-items:center;background:var(--plinth);padding:clamp(16px,3vw,40px)}
+</style>
+<article class="obj" id="medallion">
+  <div class="med-wrap">
+    <div class="med">
+      <img src="medallion.jpg" width="1200" height="1200" alt="A square mosaic floor panel. At the center, a soldier's face in a blue Union cap looks upward. Around him, a ring of piano keys radiates outward. An inscription band circles the keys. In the corners: a radio, a ghost light, a drum and a screwdriver.">
+      <svg viewBox="0 0 1000 1000" aria-hidden="true">
+        <path id="band" d="M287.5 131.94A425 425 0 1 1 712.5 868.06A425 425 0 1 1 287.5 131.94" fill="none"/>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="8.33%">NEVER ALONE</textPath></text>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="25%">永不独处</textPath></text>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="41.67%">혼자 남지 마세요</textPath></text>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="58.33%">NUNCA A SOLAS</textPath></text>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="75%">कभी अकेले नहीं</textPath></text>
+        <text text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="91.67%">কখনো একা নয়</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="16.67%">◆</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="33.33%">◆</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="50%">◆</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="66.67%">◆</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="83.33%">◆</textPath></text>
+        <text class="sep" text-anchor="middle" dominant-baseline="central"><textPath href="#band" startOffset="99.4%">◆</textPath></text>
+      </svg>
+    </div>
+  </div>
+  <div class="lbl">
+    <div class="tomb"><h2>Floor medallion for the foot of the stage staircase</h2><div>2026</div><div>Design for stone and glass tesserae</div><div class="cr">Imagined for this exhibit, after the Medusa mosaic from the House of the Citharist, Pompeii</div></div>
+    <p>This exhibit began with a Roman floor mosaic now on loan to the Metropolitan Museum of Art, from the House of the Citharist in Pompeii. At its center is the head of Medusa, ringed by black-and-white scales that recall Athena's aegis, with wine cups in the corners. It does not tell Medusa's story. It shows the aftermath: her severed head, put to work. A gaze that turned the living to stone could keep harm out of a house, so Romans set her face where people walked. The image is apotropaic. It protects by frightening.</p>
+    <p>This medallion makes the impresario that kind of guardian. His face looks up from the floor at anyone who climbs toward his stage. Piano keys take the place of the aegis. The corners hold the legend's evidence: the crew's radio, the ghost light, a muster drum and the repairman's screwdriver. The inscription repeats the staff's rule in English and five languages spoken in Flushing today:</p>
+    <ul class="ins">
+      <li>Never alone <span>English</span></li>
+      <li><span class="cjk">永不独处</span> <span>Chinese</span></li>
+      <li><span class="cjk">혼자 남지 마세요</span> <span>Korean</span></li>
+      <li>Nunca a solas <span>Spanish</span></li>
+      <li><span class="cjk">कभी अकेले नहीं</span> <span>Hindi</span></li>
+      <li><span class="cjk">কখনো একা নয়</span> <span>Bengali</span></li>
+    </ul>
+    <p>Every version of the legend I found is in English, although Flushing is one of New York's most heavily immigrant neighborhoods. Here the rule is written for everyone who now walks through the door. The crews who fled his ballroom are proof that the guard works.</p>
+  </div>
+</article>
+</main>
+
+<style>
+.ret{background:var(--wall);color:#fff}
+.ret .wrap{display:grid;gap:clamp(20px,4vw,56px)}
+@media(min-width:820px){.ret .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.ret h2{font-size:clamp(36px,5vw,58px);font-weight:500}
+.ret p{color:#f6e9e5}
+.ret .close{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(21px,2.3vw,26px);line-height:1.3;color:#fff;border-top:1px solid #ffffff55;padding-top:16px;margin-top:8px}
+</style>
+<section class="band ret" id="return">
+  <div class="wrap">
+    <h2>The return</h2>
+    <div>
+      <p>Odysseus comes home after twenty years to find strangers occupying his hall, and he drives them out. The impresario's homecoming fails: he never comes back from the war. In the legend he returns anyway, finds strangers tearing apart his ballroom, and this time it is the intruders who leave.</p>
+      <p>Homer answers the question of whether a man taken by war can reclaim his place. The <i>Queens Gazette</i> ends its version with a question instead: “Or did he?” This exhibit does not settle it either. Herodotus reported a version of Helen's story that disagreed with Homer's and let both stand. The people who work in Flushing Town Hall have answered in practice. They never stay in the building alone.</p>
+      <p class="close">The gallery closes at dark. Please do not remain behind alone.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;gap:clamp(20px,4vw,56px)}
+@media(min-width:820px){.about .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.about h2{font-size:clamp(28px,3.2vw,40px)}
+.about ol{padding-left:20px;margin:0;font-size:15px}
+.about li{margin-bottom:10px;overflow-wrap:anywhere}
+.about h3{font-family:"Public Sans",sans-serif;font-size:16px;letter-spacing:0;margin:22px 0 10px}
+footer{border-top:1px solid var(--rule);padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>About this exhibit</h2>
+    <div>
+      <p>Created by Jason Kim for Hometown Myth, Part Three: Creation, in Classics 2604: Greek Mythology. The legend and its versions come from the sources below. The six objects, the letter, the playbill's program, the names on the muster roll, the foreman's note and the medallion are all invented. Flushing Town Hall is a real, working cultural center, and this project is not affiliated with it.</p>
+      <h3>Sources</h3>
+      <ol>
+        <li>Goff, Liz. “Halloween in Queens.” <i>Queens Gazette</i>, 19 Oct. 2011, <a href="https://www.qgazette.com/articles/halloween-in-queens/">qgazette.com/articles/halloween-in-queens</a>.</li>
+        <li>Goff, Liz. “Revisiting Queens Spooks, Specters and Historic Haunts.” <i>Queens Gazette</i>, 30 Oct. 2019, <a href="https://www.qgazette.com/articles/revisiting-queens-spooks-specters-and-historic-haunts/">qgazette.com/articles/revisiting-queens-spooks-specters-and-historic-haunts</a>.</li>
+        <li>Marialaura308. “The Ghost Legends of Flushing Town Hall.” Blogger, 24 Feb. 2012, <a href="https://marialaura308.blogspot.com/2012/02/ghost-legends-of-flushing-town-hall.html">marialaura308.blogspot.com</a>.</li>
+        <li>Mosaic of the House of Citharist of Pompeii, second half of the 1st century BCE. Museo Archeologico Nazionale di Napoli, on loan to The Metropolitan Museum of Art (L.2024.1), <a href="https://www.metmuseum.org/art/collection/search/900498">metmuseum.org/art/collection/search/900498</a>; and the Met's post on it, <a href="https://www.instagram.com/p/C58mi71L1nV/">instagram.com/p/C58mi71L1nV</a>.</li>
+        <li>Thury, Eva M., and Margaret K. Devinney. <i>Introduction to Mythology: Contemporary Approaches to Classical and World Myths</i>. 4th ed., Oxford University Press, 2017.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer>Never Alone, a creative retelling by Jason Kim, 2026. All objects shown are imagined.</footer>
+</body>
+</html>
